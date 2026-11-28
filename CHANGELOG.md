@@ -1,15 +1,5 @@
 # CHANGELOG
 
-## 2026.11.28
-
-### Starship prompt: longer directory scan
-
-**What Changed.** The Starship prompt shipped with leftwm now gives its directory scan 100 ms instead of the 30 ms default, matching kiro-starship. In big folders the prompt no longer prints "Scanning current directory timed out" warnings.
-
-**Technical Details.** Added `scan_timeout = 100` near the top of the config, the same value and place kiro-starship uses.
-
-**Files Modified.** `usr/share/kiro/starship/starship.toml`, `CHANGELOG.md`
-
 ## 2026.10.22
 
 ### Power menu key calls kiro-powermenu
