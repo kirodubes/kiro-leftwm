@@ -1,5 +1,15 @@
 # CHANGELOG
 
+## 2026.11.28
+
+### Removed unused Starship config
+
+**What Changed.** Removed `usr/share/kiro/starship/starship.toml` from this repo. The package never installed it: the Starship config users get comes from `kiro-starship`. Keeping a second copy here only invited edits that never reach anyone.
+
+**Technical Details.** The PKGBUILD copies only `etc/skel/.config/`, so the `usr/` tree was never packaged. An earlier commit today that added `scan_timeout = 100` to this copy was reverted first. kiro-starship already sets that value.
+
+**Files Modified.** `usr/share/kiro/starship/starship.toml` (deleted), `CHANGELOG.md`
+
 ## 2026.10.22
 
 ### Power menu key calls kiro-powermenu
