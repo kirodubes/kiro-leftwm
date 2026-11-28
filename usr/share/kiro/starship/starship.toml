@@ -5,6 +5,9 @@
 # Insert a blank line between shell prompts
 add_newline = true
 
+# Large folders exceed the 30 ms default directory scan
+scan_timeout = 100
+
 # Prompt character: green ❯ on success, red on error
 [character]
 success_symbol = "[❯](bold green)"
