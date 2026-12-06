@@ -1,5 +1,15 @@
 # CHANGELOG
 
+## 2026.12.06
+
+### Super+M no longer opens lollypop
+
+**What Changed.** Removed the `Super + M` binding that launched lollypop, and its line in the keybindings cheatsheet. The package does not pull in lollypop, so on most installs the key did nothing.
+
+**Technical Details.** Deleted the `#Audio player` block from sxhkdrc and the matching row from keybindings.txt. Super+F9 had already moved from lollypop to virt-manager earlier; this was the last lollypop reference.
+
+**Files Modified.** `etc/skel/.config/leftwm/sxhkd/sxhkdrc`, `etc/skel/.config/leftwm/keybindings.txt`, `CHANGELOG.md`
+
 ## 2026.11.28
 
 ### Removed unused Starship config
