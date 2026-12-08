@@ -17,7 +17,8 @@ limit=$((100 - inc))
 maxlimit=$((maxvol - inc))
 
 reloadSink() {
-    active_sink=$(pacmd list-sinks | awk '/* index:/{print $3}')
+    # pactl works on both PulseAudio and PipeWire; pacmd is PulseAudio-only
+    active_sink=$(pactl get-default-sink)
 }
 
 function volUp {
@@ -72,7 +73,9 @@ function volDown {
 }
 
 function getSinkInputs {
-    input_array=$(pacmd list-sink-inputs | grep -B 4 "sink: $1 " | awk '/index:/{print $2}')
+    local sink_index
+    sink_index=$(pactl list short sinks | awk -v n="$1" '$2==n{print $1}')
+    input_array=$(pactl list short sink-inputs | awk -v s="$sink_index" '$2==s{print $1}')
 }
 
 function volSync {
@@ -86,7 +89,7 @@ function volSync {
 }
 
 function getCurVol {
-    curVol=$(pacmd list-sinks | grep -A 15 "index: $active_sink$" | grep 'volume:' | grep -E -v 'base volume:' | awk -F : '{print $3}' | grep -o -P '.{0,3}%'| sed s/.$// | tr -d ' ')
+    curVol=$(pactl get-sink-volume "$active_sink" | grep -o -m1 '[0-9]*%' | head -1 | tr -d '%')
 }
 
 function volMute {
@@ -111,7 +114,8 @@ function volMute {
 }
 
 function volMuteStatus {
-    curStatus=$(pacmd list-sinks | grep -A 15 "index: $active_sink$" | awk '/muted/{ print $2}')
+    # LC_ALL=C keeps the yes/no answer untranslated
+    curStatus=$(LC_ALL=C pactl get-sink-mute "$active_sink" | awk '{print $2}')
 }
 
 # Prints output for bar

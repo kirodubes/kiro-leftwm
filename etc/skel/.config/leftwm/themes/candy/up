@@ -3,7 +3,7 @@ export SCRIPTPATH="$( cd "$(dirname "$0")" ; pwd -P )"
 
 # run() — start a program only if it is not already running. The theme `up`
 # script re-runs on every theme reload, and `down` only kills polybar /
-# fastcompmgr / dunst / volumeicon — so this guard stops the other tray applets
+# fastcompmgr / dunst / volctl — so this guard stops the other tray applets
 # from stacking up duplicates on reload.
 run() {
   if ! pgrep -x "$(basename "$1" | head -c 15)" >/dev/null; then
@@ -12,11 +12,13 @@ run() {
 }
 
 # Down the last running theme
-if [ -f "/tmp/leftwm-theme-down" ]; then
-    /tmp/leftwm-theme-down
-    rm /tmp/leftwm-theme-down
+# Per user: in /tmp the first user to log in owns the link and the next user's `down` never runs
+down_link="${XDG_RUNTIME_DIR:-/tmp}/leftwm-theme-down"
+if [ -f "$down_link" ]; then
+    "$down_link"
+    rm "$down_link"
 fi
-ln -s $SCRIPTPATH/down /tmp/leftwm-theme-down
+ln -s "$SCRIPTPATH/down" "$down_link"
 
 # Monitor layout — detect connected screens and arrange them left-to-right.
 # Must run before the polybar loop so bars get the correct geometry.
@@ -24,7 +26,14 @@ ln -s $SCRIPTPATH/down /tmp/leftwm-theme-down
 
 # Keyboard layout: adapt config.ron tag bindings to the active layout
 # (QWERTY default; Belgian/AZERTY remaps the number row). Auto-detects.
+ron_before="$(md5sum < ~/.config/leftwm/config.ron 2>/dev/null)"
 ~/.config/leftwm/scripts/set-keyboard-layout.sh
+# leftwm read config.ron before this ran: after a rewrite (a first login on AZERTY) the new tag keys only
+# work after a reload. SoftReload runs this script again, which then finds nothing to change.
+if [ "$ron_before" != "$(md5sum < ~/.config/leftwm/config.ron 2>/dev/null)" ]; then
+    leftwm command SoftReload
+    exit 0
+fi
 
 # keybindings daemon
 killall sxhkd 2>/dev/null
@@ -39,7 +48,11 @@ run numlockx on
 run blueberry-tray
 run /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1
 run /usr/lib/xfce4/notifyd/xfce4-notifyd
-run volumeicon
+# volctl 1.x only offers a StatusNotifierItem icon; the polybar tray is XEmbed.
+# snixembed bridges the two. --fork returns once it owns the watcher name, so
+# volctl finds it at start-up.
+command -v snixembed >/dev/null && ! pgrep -x snixembed >/dev/null && snixembed --fork
+run volctl
 run xfce4-clipman
 
 # Set the theme.ron config

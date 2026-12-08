@@ -1,5 +1,34 @@
 # CHANGELOG
 
+## 2026.12.08
+
+### What Changed
+- **Own "Kiro Leftwm" login entry.** It creates the config folder at login when it is missing (a desktop installed after the user was made never got it from skel), and the plain upstream entry is hidden by a pacman hook.
+- Bars: power icon back, config errors fixed; volume tray icon volctl (with snixembed).
+- Per-user theme down link; one reload after the AZERTY rewrite.
+- leftwm, polybar and feh are now dependencies, so the login works however the package was installed.
+
+### Technical Details
+- Promoted from the testing twin kiro-leftwm-nemesis (9d71255): its tested files copied in, not merged, so the twin's docs and package name stay there.
+- Recipe (KIRO-PKG-BUILD-APPS): the `usr/` copy step, the runtime `depends` and the hide step in `readme.install`.
+- Tested on the twin on picard and riker (logins as new and existing users, break test, ATT install test 2026-12-08).
+
+### Files Modified
+- `etc/skel/.config/leftwm/themes/candy/down`
+- `etc/skel/.config/leftwm/themes/candy/polybar/config.ini`
+- `etc/skel/.config/leftwm/themes/candy/up`
+- `etc/skel/.config/leftwm/themes/kiro/down`
+- `etc/skel/.config/leftwm/themes/kiro/polybar/modules.ini`
+- `etc/skel/.config/leftwm/themes/kiro/polybar/polybarbottom.config`
+- `etc/skel/.config/leftwm/themes/kiro/polybar/polybartop.config`
+- `etc/skel/.config/leftwm/themes/kiro/polybar/scripts/rofi/colors.rasi`
+- `etc/skel/.config/leftwm/themes/kiro/scripts/pavolume.sh`
+- `etc/skel/.config/leftwm/themes/kiro/up`
+- `usr/bin/kiro-leftwm-hide-upstream-session`
+- `usr/bin/kiro-leftwm-session`
+- `usr/share/libalpm/hooks/kiro-leftwm-hide-upstream-session.hook`
+- `usr/share/xsessions/kiro-leftwm.desktop`
+
 ## 2026.12.06
 
 ### Super+M no longer opens lollypop

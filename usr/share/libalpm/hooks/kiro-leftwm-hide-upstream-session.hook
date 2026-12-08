@@ -1,0 +1,12 @@
+# Re-hide the upstream leftwm session after an install/upgrade restores /usr/share/xsessions/leftwm.desktop.
+# Keeps "Kiro LeftWM" the only selectable leftwm entry. See /usr/bin/kiro-leftwm-hide-upstream-session.
+[Trigger]
+Operation = Install
+Operation = Upgrade
+Type = Path
+Target = usr/share/xsessions/leftwm.desktop
+
+[Action]
+Description = Hiding upstream leftwm session (Kiro LeftWM is the supported entry)...
+When = PostTransaction
+Exec = /usr/bin/kiro-leftwm-hide-upstream-session

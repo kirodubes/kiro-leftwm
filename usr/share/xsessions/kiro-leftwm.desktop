@@ -1,0 +1,6 @@
+[Desktop Entry]
+Name=Kiro Leftwm
+Comment=Kiro LeftWM edition (leftwm with Kiro's config, created at login when missing)
+Exec=kiro-leftwm-session
+Type=Application
+DesktopNames=LeftWM
