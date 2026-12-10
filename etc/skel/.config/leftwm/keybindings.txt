@@ -28,6 +28,7 @@
   super + F2                code (VS Code)
   super + ctrl + s          kiro-keybindings
   ctrl + alt + e            archlinux-tweak-tool
+  ctrl + alt + h            kiro-twm-tweak-tool (resolution, wallpaper, theme, gaps)
   ctrl + alt + d            obs
   ctrl + alt + p            pamac-manager (package manager)
   ctrl + alt + m            mintstick (USB image writer)

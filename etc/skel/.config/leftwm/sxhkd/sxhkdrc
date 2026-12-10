@@ -112,6 +112,10 @@ super + shift + s
 ctrl + alt + e
     archlinux-tweak-tool
 
+#kiro-twm-tweak-tool (resolution, wallpaper, theme, gaps)
+ctrl + alt + h
+    kiro-twm-tweak-tool
+
 #obs
 ctrl + alt + d
     obs
