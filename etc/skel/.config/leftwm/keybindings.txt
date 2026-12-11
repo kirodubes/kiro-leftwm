@@ -112,8 +112,8 @@
   XF86AudioNext             next track (playerctl)
   XF86AudioPrev             previous track (playerctl)
   XF86AudioStop             stop (playerctl)
-  XF86MonBrightnessUp       brightness +10 (xbacklight)
-  XF86MonBrightnessDown     brightness -10 (xbacklight)
+  XF86MonBrightnessUp       brightness +10 (brightnessctl)
+  XF86MonBrightnessDown     brightness -10 (brightnessctl)
   super + v                 pavucontrol (audio mixer)
   ctrl + alt + u            pavucontrol (audio mixer)
   alt + t                   variety: trash wallpaper
