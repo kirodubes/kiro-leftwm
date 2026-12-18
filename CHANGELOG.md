@@ -1,5 +1,22 @@
 # CHANGELOG
 
+## 2026.12.18
+
+### What Changed
+- No more "Global up script failed: No such file" in the journal at every login. leftwm runs
+  `~/.config/leftwm/up` at every start, before the theme's own `up`; Kiro had no such file, so leftwm-worker logged
+  an error each time (KiroTux Leftwm test round on picard, 2026-12-18).
+
+### Technical Details
+- New `etc/skel/.config/leftwm/up`: an executable `#!/bin/sh` that only exits 0, with a header telling users they
+  may put their own start-up commands there. Kiro still starts everything from `themes/current/up`.
+- `usr/bin/kiro-leftwm-session` now also passes `.config/leftwm/up` to `kiro-seed-config`, which copies a path only
+  when it is missing: users whose `~/.config/leftwm` predates this file get it at their next login, nothing else
+  of theirs changes.
+
+### Files Modified
+- `etc/skel/.config/leftwm/up` (new), `usr/bin/kiro-leftwm-session`, `CHANGELOG.md`
+
 ## 2026.12.11
 
 ### What Changed

@@ -14,10 +14,12 @@
 #   it leftwm starts on its upstream defaults, without Kiro's config.
 #   kiro-seed-config (kiro-system-files) copies the missing paths and never
 #   overwrites; guarded, since this package does not depend on kiro-system-files.
+#   .config/leftwm/up is named on its own so users whose config predates it get
+#   the (empty) global up script too, and leftwm stops logging that it is missing.
 #   No set -e: nothing before the exec may stop the login.
 #####################################################################
 
-[ -x /usr/local/bin/kiro-seed-config ] && /usr/local/bin/kiro-seed-config .config/leftwm || true
+[ -x /usr/local/bin/kiro-seed-config ] && /usr/local/bin/kiro-seed-config .config/leftwm .config/leftwm/up || true
 
 # SDDM sets DESKTOP_SESSION to this entry's file name (kiro-leftwm); Kiro's scripts key on the plain name.
 export DESKTOP_SESSION=leftwm
