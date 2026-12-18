@@ -21,6 +21,10 @@ use_pywal=true
 # Down the last running theme
 # Per user: in /tmp the first user to log in owns the link and the next user's `down` never runs
 down_link="${XDG_RUNTIME_DIR:-/tmp}/leftwm-theme-down"
+# The link still names the theme that ran last: our own down means this is a reload (Super+Shift+R, a Premium look),
+# not a login or a switch to this theme. A reload keeps the wallpaper on screen (see below).
+reload=false
+[ "$(readlink "$down_link" 2>/dev/null)" = "$SCRIPTPATH/down" ] && reload=true
 if [ -f "$down_link" ]; then
     "$down_link"
     rm "$down_link"
@@ -47,11 +51,17 @@ if [ "$use_pywal" = true ]; then
   sh $SCRIPTPATH/scripts/wal.sh
 fi
 
-# Default wallpaper — always the branded Kiro background, regardless of the
+# Default wallpaper — the branded Kiro background at login, regardless of the
 # pywal color toggle above. pywal only generates the colorscheme (wal.sh uses
 # `-n` so it never sets its own background and fights this).
+# A reload repaints what is on screen (~/.fehbg) instead: before, it put the Kiro picture back over a look's
+# painting until the next login (KiroTux Leftwm round, 2026-12-18).
 if [ -x "$(command -v feh)" ]; then
-  feh --bg-fill /usr/share/backgrounds/kiro/kiro-wallpaper.jpg &
+  if [ "$reload" = true ] && [ -f "$HOME/.fehbg" ]; then
+    sh "$HOME/.fehbg" &
+  else
+    feh --bg-fill /usr/share/backgrounds/kiro/kiro-wallpaper.jpg &
+  fi
 fi
 ##############################################################################
 

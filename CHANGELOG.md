@@ -7,6 +7,15 @@
   `~/.config/leftwm/up` at every start, before the theme's own `up`; Kiro had no such file, so leftwm-worker logged
   an error each time (KiroTux Leftwm test round on picard, 2026-12-18).
 
+- **Reload keeps your wallpaper.** Super+Shift+R (and the reload after a Premium look) put the Kiro picture back
+  over the chosen painting until the next login. The kiro theme's `up` now tells a reload from a login: the down link
+  in `$XDG_RUNTIME_DIR` still names the theme that ran last; when that is this theme's own `down`, it repaints
+  `~/.fehbg` instead of `kiro-wallpaper.jpg`. A login or a switch to the kiro theme still shows the Kiro picture.
+- **No more "Could not load theme .../theme.toml: No theme file found"** at login and on every reload: `scripts/wal.sh`
+  ran `LoadTheme theme.toml`, which leftwm 0.5 cannot load; `up` loads `theme.ron` right after, as before.
+  Files: `etc/skel/.config/leftwm/themes/kiro/up`, `etc/skel/.config/leftwm/themes/kiro/scripts/wal.sh`.
+  New users get both; an existing `~/.config/leftwm` keeps its own copy (skel only reaches new users).
+
 ### Technical Details
 - New `etc/skel/.config/leftwm/up`: an executable `#!/bin/sh` that only exits 0, with a header telling users they
   may put their own start-up commands there. Kiro still starts everything from `themes/current/up`.

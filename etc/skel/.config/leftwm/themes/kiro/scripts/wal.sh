@@ -23,9 +23,9 @@ if [ -x "$(command -v wal)" ]; then
     wal -n -i "$wallpaper" -a 80
     cat ~/.cache/wal/color.leftwm-theme.toml &&
     ####bat ~/.cache/wal/color.leftwm-theme.ron &&               
-    cp -f ~/.cache/wal/color.leftwm-theme.toml $HOME/.config/leftwm/themes/current/theme.toml &&
-    
-    leftwm command "LoadTheme $HOME/.config/leftwm/themes/current/theme.toml"
+    cp -f ~/.cache/wal/color.leftwm-theme.toml $HOME/.config/leftwm/themes/current/theme.toml
+    # No LoadTheme of theme.toml: leftwm 0.5 only loads theme.ron and logged "Could not load theme ... theme.toml:
+    # No theme file found" at every login and reload (KiroTux Leftwm round, 2026-12-18). `up` loads theme.ron.
 
 else
 
