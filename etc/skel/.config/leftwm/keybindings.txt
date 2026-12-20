@@ -27,6 +27,7 @@
   super + e                 code (VS Code)
   super + F2                code (VS Code)
   super + ctrl + s          kiro-keybindings
+  super + ctrl + shift + g  gaming-tweak-tool (Steam, GameMode, game tweaks)
   ctrl + alt + e            archlinux-tweak-tool
   ctrl + alt + h            kiro-twm-tweak-tool (resolution, wallpaper, theme, gaps)
   ctrl + alt + d            obs
