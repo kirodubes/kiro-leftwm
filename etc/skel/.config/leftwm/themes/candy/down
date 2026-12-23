@@ -12,4 +12,4 @@ leftwm-command "UnloadTheme"
 pkill polybar
 pkill fastcompmgr
 pkill dunst
-pkill -x volctl
+pkill -x pasystray

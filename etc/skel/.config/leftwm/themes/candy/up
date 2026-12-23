@@ -3,7 +3,7 @@ export SCRIPTPATH="$( cd "$(dirname "$0")" ; pwd -P )"
 
 # run() — start a program only if it is not already running. The theme `up`
 # script re-runs on every theme reload, and `down` only kills polybar /
-# fastcompmgr / dunst / volctl — so this guard stops the other tray applets
+# fastcompmgr / dunst / pasystray — so this guard stops the other tray applets
 # from stacking up duplicates on reload.
 run() {
   if ! pgrep -x "$(basename "$1" | head -c 15)" >/dev/null; then
@@ -53,11 +53,15 @@ run /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1
 # guard keeps a reload of this script from opening a second installer.
 sh -c '[ -d /run/archiso/bootmnt ] && ! pgrep -x calamares >/dev/null && calamares_polkit -d -style kvantum' &
 run /usr/lib/xfce4/notifyd/xfce4-notifyd
-# volctl 1.x only offers a StatusNotifierItem icon; the polybar tray is XEmbed.
-# snixembed bridges the two. --fork returns once it owns the watcher name, so
-# volctl finds it at start-up.
-command -v snixembed >/dev/null && ! pgrep -x snixembed >/dev/null && snixembed --fork
-run volctl
+# Started before the default sink exists, pasystray keeps its blue "not connected" logo: wait up to 10 s for it.
+# -S = symbolic icons, a white speaker on the dark bar.
+(
+  i=0
+  until pactl list short sinks 2>/dev/null | grep -qF "$(pactl get-default-sink 2>/dev/null)" || [ "$i" -ge 20 ]; do
+    sleep 0.5; i=$((i + 1))
+  done
+  run pasystray -S
+) &
 run xfce4-clipman
 
 # Set the theme.ron config
