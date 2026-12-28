@@ -381,7 +381,7 @@ ctrl + alt + q
 	alacritty-tweak-tool
 
 #mintstick
-ctrl + alt + ,
+ctrl + alt + comma
 	mintstick -m iso
 
 #rofi-theme-selector
