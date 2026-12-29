@@ -1,5 +1,18 @@
 # CHANGELOG
 
+## 2026.12.29
+
+### What Changed
+- **A reload no longer leaves a second bar behind.** After Super + Shift + R an old bar could stay under the new one, one more for each reload.
+
+### Technical Details
+- `down`: a polybar whose `leftwm-state` helper restarts at the same moment can miss the signal of `pkill`. It now waits up to 1 s and ends what is left.
+- `up`: two quick reloads ran it twice at the same time and both started the bars and the volume icon. It writes its pid, and only the newest one starts them.
+- Tested in a virtual machine: four slow and four double reloads, two bars after each. The themes of existing users are their own copies and stay as they are.
+
+### Files Modified
+- `etc/skel/.config/leftwm/themes/{kiro,candy}/{up,down}`, `CHANGELOG.md`
+
 ## 2026.12.28
 
 ### What Changed

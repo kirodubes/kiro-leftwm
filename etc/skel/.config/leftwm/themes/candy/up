@@ -14,6 +14,9 @@ run() {
 # Down the last running theme
 # Per user: in /tmp the first user to log in owns the link and the next user's `down` never runs
 down_link="${XDG_RUNTIME_DIR:-/tmp}/leftwm-theme-down"
+# Two quick reloads run this script twice at the same time: only the newest one starts the volume icon and the bars
+up_pid="${XDG_RUNTIME_DIR:-/tmp}/leftwm-theme-up.pid"
+echo $$ > "$up_pid"
 if [ -f "$down_link" ]; then
     "$down_link"
     rm "$down_link"
@@ -60,7 +63,7 @@ run /usr/lib/xfce4/notifyd/xfce4-notifyd
   until pactl list short sinks 2>/dev/null | grep -qF "$(pactl get-default-sink 2>/dev/null)" || [ "$i" -ge 20 ]; do
     sleep 0.5; i=$((i + 1))
   done
-  run pasystray -S
+  [ "$(cat "$up_pid" 2>/dev/null)" = "$$" ] && run pasystray -S
 ) &
 run xfce4-clipman
 
@@ -73,6 +76,7 @@ if [ -x "$(command -v feh)" ]; then
 fi
 
 #mainbar
+[ "$(cat "$up_pid" 2>/dev/null)" = "$$" ] || exit 0
 index=0
 # Map each connected monitor to its x-offset (from `polybar -m`) so every bar
 # lands on the screen whose workspace it controls: mainbarN drives leftwm
